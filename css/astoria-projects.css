@@ -1,0 +1,186 @@
+/* ==========================================================================
+   Astoria Roofing: projects.html only (loads after astoria.css + astoria-sections.css)
+   Reuses the homepage pieces (page hero, trust cards, banner, type cards, navy
+   band, FAQ, reviews, contact). Page-only parts use .ar-pj-:
+     1. Filter chips
+     2. Gallery cards (Roofly project card look: photo, dark fade, tag + title)
+     3. Featured project
+     4. Roof type card links
+     5. Lightbox (<dialog>)
+   ========================================================================== */
+
+/* 1. Filter chips ----------------------------------------------------------- */
+.ar-pj-filter { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+.ar-pj-chip {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .55rem 1.15rem;
+  border: 1.5px solid var(--ar-line); border-radius: 999px; background: #fff; color: var(--ar-black);
+  font-size: .9688rem; font-weight: 700; line-height: 1.2; white-space: nowrap; cursor: pointer;
+  transition: background-color .18s, border-color .18s, color .18s;
+}
+.ar-pj-chip svg { flex: none; width: 1.1rem; height: 1.1rem; color: var(--ar-red); transition: color .18s; }
+.ar-pj-chip:hover { border-color: var(--ar-black); }
+.ar-pj-chip[aria-pressed="true"] { border-color: var(--ar-red); background: var(--ar-red); color: #fff; }
+.ar-pj-chip[aria-pressed="true"] svg { color: #fff; }
+@media (max-width: 30rem) {
+  .ar-pj-filter { gap: .45rem; }
+  .ar-pj-chip { min-height: 2.6rem; padding: .5rem .9rem; font-size: .9063rem; }
+}
+
+/* 2. Gallery cards ------------------------------------------------------------ */
+.ar-pj-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.ar-pj-item[hidden] { display: none; }
+.ar-pj-card { position: relative; display: grid; overflow: hidden; height: 100%; border-radius: var(--ar-radius); background: #000; color: #fff; }
+.ar-pj-card > img, .ar-pj-card__meta { grid-area: 1 / 1; }
+.ar-pj-card > img { width: 100%; height: 100%; aspect-ratio: 4 / 3.5; object-fit: cover; transition: transform .5s ease; }
+.ar-pj-card:hover > img { transform: scale(1.05); }
+.ar-pj-card::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 38%, rgba(0, 0, 0, .82) 100%); pointer-events: none; }
+.ar-pj-card__zoom { position: absolute; top: .85rem; right: .85rem; z-index: 2; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--ar-red); color: #fff; transition: transform .2s; }
+.ar-pj-card__zoom svg { width: 1.05rem; height: 1.05rem; }
+.ar-pj-card:hover .ar-pj-card__zoom { transform: scale(1.08); }
+/* not positioned on purpose: the button's ::after below fills the whole card */
+.ar-pj-card__meta { z-index: 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: .45rem; padding: 1rem 1.1rem 1.05rem; }
+.ar-pj-card__tag { display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .65rem; border: 1px solid rgba(255, 255, 255, .3); border-radius: 8px; background: rgba(0, 0, 0, .5); color: #fff; font-size: .8125rem; font-weight: 600; line-height: 1.3; backdrop-filter: blur(6px); }
+.ar-pj-card__tag::before { content: ""; width: .4rem; height: .4rem; border-radius: 50%; background: var(--ar-red); }
+.ar-pj-card__title { font-size: 1.125rem; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; text-wrap: balance; }
+.ar-pj-card__open { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ar-pj-card__open::after { content: ""; position: absolute; inset: 0; z-index: 3; }
+.ar-pj-card__open:focus-visible { outline: none; }
+.ar-pj-card:focus-within { outline: 3px solid var(--ar-red); outline-offset: 3px; }
+.ar-pj-card:has(.ar-pj-card__open:focus:not(:focus-visible)) { outline: none; }
+.ar-pj-card__scope { display: none; }   /* shown in the lightbox */
+
+@media (max-width: 79.99rem) { .ar-pj-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 63.99rem) { .ar-pj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 35rem) {
+  .ar-pj-grid { grid-template-columns: 1fr; gap: .75rem; }
+  .ar-pj-card > img { aspect-ratio: 16 / 10.5; }
+  .ar-pj-card__title { font-size: 1.0625rem; }
+}
+
+/* 3. Featured project ------------------------------------------------------------ */
+.ar-pj-feature__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); }
+.ar-pj-feature__photo { position: relative; overflow: hidden; border-radius: var(--ar-radius); }
+.ar-pj-feature__photo img { width: 100%; height: 100%; min-height: 26rem; object-fit: cover; }
+.ar-pj-feature__photo figcaption { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; padding: .8rem 1rem; border-radius: 14px; background: rgba(0, 0, 0, .66); color: #fff; font-size: .9375rem; font-weight: 600; line-height: 1.4; backdrop-filter: blur(8px); }
+.ar-pj-steps { display: grid; gap: .65rem; margin-top: 1.25rem; }
+.ar-pj-steps li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); align-items: start; gap: .9rem; padding: .95rem 1.1rem; border: 1px solid var(--ar-line); border-left: 4px solid var(--ar-red); border-radius: 0 14px 14px 0; background: var(--ar-soft); }
+.ar-pj-steps__n { color: var(--ar-red); font-size: 1.6rem; font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
+.ar-pj-steps h3 { font-size: 1.0938rem; font-weight: 700; line-height: 1.3; }
+.ar-pj-steps p { margin-top: .2rem; font-size: .9688rem; line-height: 1.5; }
+.ar-pj-feature__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.4rem; }
+@media (max-width: 63.99rem) {
+  .ar-pj-feature__grid { grid-template-columns: 1fr; }
+  .ar-pj-feature__photo img { min-height: 0; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 35rem) {
+  .ar-pj-steps li { grid-template-columns: 2.3rem minmax(0, 1fr); gap: .6rem; padding: .85rem .9rem; }
+  .ar-pj-steps__n { font-size: 1.35rem; }
+  .ar-pj-feature__photo figcaption { left: .6rem; right: .6rem; bottom: .6rem; padding: .6rem .75rem; font-size: .875rem; }
+  .ar-pj-feature__actions .ar-btn { flex: 1 1 100%; }
+}
+
+/* 4. Roof type card links ----------------------------------------------------------- */
+.ar-pj-types .ar-types__card { display: flex; flex-direction: column; align-items: flex-start; }
+.ar-pj-types__link { display: inline-flex; align-items: center; gap: .35rem; margin-top: auto; padding-top: .75rem; color: var(--ar-red); font-size: .9375rem; font-weight: 700; text-decoration: none; }
+.ar-pj-types__link svg { width: 1rem; height: 1rem; }
+.ar-pj-types__link:hover { text-decoration: underline; }
+
+/* 5. Lightbox ---------------------------------------------------------------------- */
+html.ar-pj-lock { overflow: hidden; }
+.ar-pj-lb {
+  width: min(94vw, 68rem); max-width: none; max-height: 94vh; margin: auto; padding: 0;
+  overflow: visible; border: 0; border-radius: var(--ar-radius); background: transparent; color: var(--ar-black);
+}
+.ar-pj-lb::backdrop { background: rgba(0, 0, 0, .84); }
+.ar-pj-lb__inner { position: relative; display: flex; flex-direction: column; max-height: 94vh; overflow: hidden; border-radius: var(--ar-radius); background: #fff; }
+.ar-pj-lb__stage { position: relative; display: grid; place-items: center; min-height: 0; flex: 1 1 auto; background: #000; }
+.ar-pj-lb__img { display: block; width: 100%; height: auto; max-height: calc(94vh - 7.5rem); object-fit: contain; }
+.ar-pj-lb__nav {
+  position: absolute; top: 50%; z-index: 1; display: grid; place-items: center; width: 3rem; height: 3rem;
+  border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); color: var(--ar-black); cursor: pointer;
+  transform: translateY(-50%); transition: background-color .18s, color .18s;
+}
+.ar-pj-lb__nav svg { width: 1.4rem; height: 1.4rem; stroke-width: 2.5; }
+.ar-pj-lb__nav:hover { background: var(--ar-red); color: #fff; }
+.ar-pj-lb__nav--prev { left: .9rem; }
+.ar-pj-lb__nav--next { right: .9rem; }
+.ar-pj-lb__nav[hidden] { display: none; }
+.ar-pj-lb__panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding: 1rem 1.25rem; }
+.ar-pj-lb__text { display: grid; justify-items: start; gap: .3rem; min-width: 0; flex: 1 1 22rem; }
+.ar-pj-lb__tag { border-color: var(--ar-line); background: var(--ar-soft); color: var(--ar-black); backdrop-filter: none; }
+.ar-pj-lb__title { font-size: 1.3125rem; font-weight: 800; line-height: 1.25; letter-spacing: -.015em; }
+.ar-pj-lb__scope { font-size: .9688rem; line-height: 1.5; }
+.ar-pj-lb__actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.ar-pj-lb__close {
+  position: absolute; top: .75rem; right: .75rem; z-index: 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  border: 0; border-radius: 50%; background: var(--ar-red); color: #fff; cursor: pointer; transition: background-color .18s;
+}
+.ar-pj-lb__close svg { width: 1.3rem; height: 1.3rem; stroke-width: 2.5; }
+.ar-pj-lb__close:hover { background: var(--ar-red-dark); }
+@media (max-width: 47.99rem) {
+  .ar-pj-lb { width: calc(100vw - 1rem); max-height: calc(100dvh - 1rem); }
+  .ar-pj-lb__inner { max-height: calc(100dvh - 1rem); overflow-y: auto; }
+  .ar-pj-lb__img { max-height: 62dvh; }
+  .ar-pj-lb__nav { width: 2.6rem; height: 2.6rem; }
+  .ar-pj-lb__nav--prev { left: .5rem; }
+  .ar-pj-lb__nav--next { right: .5rem; }
+  .ar-pj-lb__panel { padding: .9rem 1rem 1rem; }
+  .ar-pj-lb__text { flex-basis: 100%; }
+  .ar-pj-lb__title { font-size: 1.1563rem; }
+  .ar-pj-lb__actions { width: 100%; }
+  .ar-pj-lb__actions .ar-btn { flex: 1 1 100%; }
+  .ar-pj-lb__close { top: .5rem; right: .5rem; }
+}
+
+/* 6. Latest project ---------------------------------------------------------------
+   Big photo with a badge, two step photos under it (same job), and on the right
+   the facts, three steps and the button pair. */
+.ar-pj-latest__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); }
+.ar-pj-latest__media { display: grid; gap: .85rem; }
+.ar-pj-latest__main { position: relative; overflow: hidden; border-radius: var(--ar-radius); }
+.ar-pj-latest__main img { width: 100%; aspect-ratio: 16 / 9.5; object-fit: cover; }
+.ar-pj-latest__badge { position: absolute; top: 1rem; left: 1rem; display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .9rem; border-radius: 999px; background: var(--ar-red); color: #fff; font-size: .875rem; font-weight: 700; }
+.ar-pj-latest__badge svg { width: 1rem; height: 1rem; }
+.ar-pj-latest__thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; }
+.ar-pj-latest__thumbs figure { position: relative; overflow: hidden; border-radius: 14px; }
+.ar-pj-latest__thumbs img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.ar-pj-latest__thumbs figcaption { position: absolute; left: .6rem; right: .6rem; bottom: .6rem; display: flex; align-items: center; gap: .5rem; padding: .4rem .65rem; border-radius: 10px; background: rgba(0, 0, 0, .66); color: #fff; font-size: .875rem; font-weight: 600; backdrop-filter: blur(6px); }
+.ar-pj-latest__thumbs figcaption span { color: var(--ar-red); font-weight: 800; }
+.ar-pj-latest__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-top: 1.1rem; }
+.ar-pj-latest__facts li { padding: .7rem .85rem; border-left: 3px solid var(--ar-red); border-radius: 0 12px 12px 0; background: var(--ar-soft); }
+.ar-pj-latest__facts small { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.ar-pj-latest__facts strong { display: block; margin-top: .1rem; font-size: .9688rem; line-height: 1.3; }
+.ar-pj-latest__steps { display: grid; gap: .55rem; margin-top: 1.1rem; }
+.ar-pj-latest__steps li { display: flex; align-items: flex-start; gap: .85rem; padding: .75rem .9rem; border: 1px solid var(--ar-line); border-radius: 12px; }
+.ar-pj-latest__n { flex: none; color: var(--ar-red); font-size: 1.0625rem; font-weight: 800; line-height: 1.5; }
+.ar-pj-latest__steps h3 { font-size: 1.0313rem; font-weight: 700; }
+.ar-pj-latest__steps p { margin-top: .1rem; font-size: .9375rem; }
+.ar-pj-latest__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+@media (max-width: 63.99rem) { .ar-pj-latest__grid { grid-template-columns: 1fr; } }
+@media (max-width: 35rem) {
+  .ar-pj-latest__facts { grid-template-columns: 1fr; }
+  .ar-pj-latest__thumbs figcaption { font-size: .8125rem; }
+  .ar-pj-latest__actions .ar-btn { flex: 1 1 100%; }
+}
+
+/* 7. Pager (same square boxes as the blog pager) ------------------------------------ */
+.ar-pj-pager { display: flex; align-items: center; justify-content: center; gap: .4rem; margin-top: 1.5rem; }
+.ar-pj-pager[hidden] { display: none; }
+.ar-pj-pager__list { display: flex; align-items: center; gap: .4rem; }
+.ar-pj-pager__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 2.85rem; height: 2.85rem; padding: 0 .5rem;
+  border: 1.5px solid var(--ar-line); border-radius: 8px; background: #fff; color: var(--ar-black);
+  font-size: 1rem; font-weight: 700; cursor: pointer; transition: background-color .18s, border-color .18s, color .18s;
+}
+.ar-pj-pager__step { padding: 0 .95rem; }
+.ar-pj-pager__btn svg { width: 1rem; height: 1rem; }
+.ar-pj-pager__step--prev svg { transform: rotate(180deg); }
+.ar-pj-pager__btn:hover:not(:disabled):not([aria-current="page"]) { border-color: var(--ar-black); background: var(--ar-black); color: #fff; }
+.ar-pj-pager__btn[aria-current="page"] { border-color: var(--ar-red); background: var(--ar-red); color: #fff; cursor: default; }
+.ar-pj-pager__btn:disabled { opacity: .35; cursor: not-allowed; }
+@media (max-width: 30rem) {
+  .ar-pj-pager, .ar-pj-pager__list { gap: .3rem; }
+  .ar-pj-pager__btn { min-width: 2.6rem; height: 2.6rem; }
+  .ar-pj-pager__step { padding: 0 .6rem; }
+  .ar-pj-pager__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

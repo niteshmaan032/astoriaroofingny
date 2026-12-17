@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Astoria Roofing: faq.html
+   Loads after css/astoria.css and css/astoria-sections.css. The answers reuse
+   the homepage accordion (.ar-faq__list); this file adds the hero search, the
+   numbered topic rail (Bushwick FAQ layout Sean approved), the topic groups
+   and the "Still have a question?" block. Prefix ar-fq-.
+
+     1. Hero: copy left, search right
+     2. Topic rail (desktop: sticky, scrolls on its own)
+     3. Topic groups
+     4. Still have a question?
+     5. Responsive: the rail becomes a sideways chip row
+   ========================================================================== */
+
+/* 1. Hero: copy left, search right ------------------------------------------ */
+.ar-fq-hero .ar-hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 25rem); align-items: center; gap: 1.5rem 3rem; }
+.ar-fq-search { padding: 1.15rem 1.2rem 1rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: var(--ar-radius); background: rgba(0, 0, 0, .5); color: #fff; backdrop-filter: blur(8px); }
+.ar-fq-search__label { display: block; margin-bottom: .55rem; font-size: 1rem; font-weight: 700; }
+.ar-fq-search__field { position: relative; }
+.ar-fq-search__field svg { position: absolute; top: 50%; left: 1rem; width: 1.15rem; height: 1.15rem; color: var(--ar-black); transform: translateY(-50%); pointer-events: none; }
+.ar-fq-search__field input { width: 100%; min-height: 3.25rem; padding: .7rem 1rem .7rem 2.8rem; border: 2px solid transparent; border-radius: 999px; background: #fff; color: var(--ar-black); font-size: 1rem; font-weight: 500; }
+.ar-fq-search__field input::placeholder { color: #5E5E5E; }
+.ar-fq-search__field input:focus { border-color: var(--ar-red); outline: none; }
+.ar-fq-search__status { min-height: 1.35em; margin-top: .55rem; color: rgba(255, 255, 255, .92); font-size: .875rem; line-height: 1.35; }
+
+/* 2. Topic rail --------------------------------------------------------------- */
+.ar-fq-body__inner { display: grid; grid-template-columns: minmax(0, 18.5rem) minmax(0, 1fr); align-items: start; gap: clamp(1.5rem, 1rem + 2.5vw, 3.5rem); }
+.ar-fq-rail { position: sticky; top: 6rem; min-width: 0; }
+.ar-fq-rail__title { margin: 0 0 .6rem .5rem; color: var(--ar-red); font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.ar-fq-rail__list { display: grid; gap: .3rem; }
+.ar-fq-rail__list a {
+  display: grid; grid-template-columns: 2rem minmax(0, 1fr) 1.4rem; align-items: center; gap: .7rem;
+  min-height: 3.1rem; padding: .45rem .75rem .45rem .5rem;
+  border: 1px solid transparent; border-radius: 12px;
+  color: var(--ar-black); font-size: .9688rem; font-weight: 700; line-height: 1.25; text-decoration: none;
+  transition: background-color .18s, border-color .18s, box-shadow .18s;
+}
+.ar-fq-rail__list a:hover { border-color: var(--ar-line); background: #fff; }
+.ar-fq-rail__list a.is-active { border-color: var(--ar-line); background: #fff; box-shadow: 0 10px 24px -16px rgba(0, 0, 0, .35); }
+/* Number on the left, the topic's icon on the right (Sean, Dec 7). */
+.ar-fq-rail__num { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--ar-line); border-radius: 8px; background: #fff; font-size: .875rem; font-weight: 800; transition: background-color .18s, border-color .18s, color .18s; }
+.ar-fq-rail__list a.is-active .ar-fq-rail__num { border-color: var(--ar-red); background: var(--ar-red); color: #fff; }
+.ar-fq-rail__icon { display: grid; place-items: center; color: var(--ar-red); }
+.ar-fq-rail__icon svg { width: 1.2rem; height: 1.2rem; stroke-width: 1.8; }
+.ar-fq-rail__list li.is-empty a { opacity: .45; }
+.ar-fq-rail__help { display: grid; gap: .8rem; margin-top: 1.1rem; padding: 1.1rem 1rem; border-radius: var(--ar-radius); background: var(--ar-navy); color: #fff; font-size: .9375rem; line-height: 1.45; }
+.ar-fq-rail__help strong { display: block; margin-bottom: .15rem; font-size: 1.0625rem; }
+/* The rail scrolls on its own, with white space after the last item, so every
+   topic and the call card stay reachable on short screens. */
+@media (min-width: 64rem) {
+  .ar-fq-rail { max-height: calc(100vh - 7.25rem); overflow-y: auto; overscroll-behavior: contain; padding: 0 .4rem 2.5rem 0; scrollbar-width: thin; }
+}
+
+/* 3. Topic groups --------------------------------------------------------------- */
+.ar-fq-groups { display: grid; gap: 1.75rem; min-width: 0; }
+section.ar-fq-group { scroll-margin-top: 6rem; }
+.ar-fq-group[hidden] { display: none; }
+.ar-fq-group__title { display: flex; align-items: center; gap: .75rem; margin-bottom: .85rem; padding-bottom: .7rem; border-bottom: 2px solid var(--ar-black); font-size: clamp(1.35rem, 1.15rem + .7vw, 1.75rem); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; }
+.ar-fq-group__title:focus { outline: none; }
+.ar-fq-group__num { display: grid; place-items: center; flex: none; width: 2.4rem; height: 2.4rem; border-radius: 10px; background: var(--ar-red); color: #fff; font-size: 1.0625rem; letter-spacing: 0; }
+.ar-fq-group__icon { display: grid; place-items: center; flex: none; width: 2.4rem; height: 2.4rem; margin-left: auto; border-radius: 10px; background: #fff; color: var(--ar-red); }
+.ar-fq-group__icon svg { width: 1.25rem; height: 1.25rem; stroke-width: 1.8; }
+.ar-fq-group .ar-faq__list { gap: .5rem; }
+.ar-fq-group .ar-faq__list summary { padding: .8rem 1rem .8rem 1.15rem; font-size: 1.0313rem; }
+.ar-fq-group .ar-faq__list details p { padding: 0 3.6rem 1rem 1.15rem; font-size: 1rem; }
+.ar-fq-group .ar-faq__list details[hidden] { display: none; }
+.ar-fq-empty { padding: 1.25rem 1.4rem; border: 1px dashed #C9C6BE; border-radius: 14px; background: #fff; }
+.ar-fq-empty[hidden] { display: none; }
+.ar-fq-empty a, .ar-fq-empty__clear { color: var(--ar-red); font-weight: 700; }
+.ar-fq-empty__clear { padding: 0; border: 0; background: none; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+
+/* The swipe hint only shows while the rail is a row of chips. */
+.ar-fq-swipe { display: none; }
+
+/* 4. Still have a question? ----------------------------------------------------- */
+.ar-fq-ask__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 1.5rem clamp(2rem, 4vw, 4rem); }
+.ar-fq-ask__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+.ar-fq-ask__list { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.ar-fq-ask__list .ar-faq__help { margin-top: 0; border: 1px solid var(--ar-line); background: var(--ar-soft); }
+
+/* 5. Responsive ------------------------------------------------------------------ */
+@media (max-width: 79.99rem) {
+  /* Narrower search so the Free Estimate | Call pair stays on one row. */
+  .ar-fq-hero .ar-hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 21rem); gap: 1.5rem 2rem; }
+}
+@media (max-width: 63.99rem) {
+  .ar-fq-hero .ar-hero__inner { grid-template-columns: 1fr; }
+  .ar-fq-search { max-width: 34rem; }
+
+  /* The rail becomes a row of numbered topic chips that sticks under the header. */
+  .ar-fq-body { padding-top: 0; }
+  .ar-fq-body__inner { grid-template-columns: 1fr; gap: 1.25rem; }
+  .ar-fq-rail { top: calc(4.75rem + 1px); z-index: 5; margin-inline: calc(var(--ar-gutter) * -1); padding: .6rem 0; border-bottom: 1px solid var(--ar-line); background: var(--ar-soft); }
+  .ar-fq-rail__title, .ar-fq-rail__help { display: none; }
+  .ar-fq-rail__list { display: flex; gap: .5rem; overflow-x: auto; padding-inline: var(--ar-gutter); scroll-padding-inline: var(--ar-gutter); scrollbar-width: none; }
+  .ar-fq-rail__list::-webkit-scrollbar { display: none; }
+  .ar-fq-rail__list li { flex: none; }
+  .ar-fq-rail__list a { grid-template-columns: auto auto; gap: .5rem; min-height: 2.75rem; padding: .3rem .95rem .3rem .35rem; border-color: var(--ar-line); border-radius: 999px; background: #fff; font-size: .9375rem; white-space: nowrap; }
+  .ar-fq-rail__list a.is-active { border-color: var(--ar-black); background: var(--ar-black); color: #fff; box-shadow: none; }
+  .ar-fq-rail__num { width: 2rem; height: 2rem; border-radius: 999px; }
+  .ar-fq-rail__icon { display: none; }
+  /* Ten chips never fit on a phone or tablet, so say so under the row. */
+  .ar-fq-swipe { display: flex; margin: -.65rem 0 -.2rem; }
+  section.ar-fq-group { scroll-margin-top: calc(4.75rem + 5.25rem); }
+
+  .ar-fq-ask__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 47.99rem) {
+  .ar-fq-rail { top: calc(4.5rem + 1px); }
+  section.ar-fq-group { scroll-margin-top: calc(4.5rem + 5.25rem); }
+  .ar-fq-groups { gap: 1.5rem; }
+  .ar-fq-group__num, .ar-fq-group__icon { width: 2.15rem; height: 2.15rem; }
+  .ar-fq-group .ar-faq__list summary { padding: .75rem .8rem .75rem .95rem; font-size: 1rem; }
+  .ar-fq-group .ar-faq__list details p { padding: 0 .95rem .95rem; }
+  .ar-fq-ask__list { grid-template-columns: 1fr; }
+  .ar-fq-ask__actions .ar-btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ar-fq-rail__list a, .ar-fq-rail__num { transition: none; }
+}
