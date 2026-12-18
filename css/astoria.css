@@ -292,6 +292,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .ar-footer__contact svg { flex: none; width: 1.1rem; height: 1.1rem; margin-top: .25rem; color: var(--ar-red); }
 .ar-footer__rating svg { width: 1.25rem; height: 1.25rem; margin-top: .15rem; }
 .ar-footer__rating strong { color: #fff; }
+.ar-footer__rating img { flex: none; width: 1.25rem; height: 1.25rem; margin-top: .15rem; border-radius: 50%; }
 .ar-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.5rem; border-top: 1px solid rgba(255, 255, 255, .16); color: rgba(255, 255, 255, .75); font-size: .875rem; }
 .ar-footer__word {
   margin: .5rem 0 -.18em; text-align: center; white-space: nowrap;

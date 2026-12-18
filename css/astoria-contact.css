@@ -77,7 +77,11 @@
 .ar-cv-reviews__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; margin-bottom: 1.1rem; }
 .ar-cv-reviews__title { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 800; letter-spacing: -.02em; }
 .ar-cv-badge { display: inline-flex; align-items: center; gap: .6rem; padding: .45rem .9rem .45rem .55rem; border: 1px solid var(--ar-line); border-radius: 10px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }
-.ar-cv-badge svg { width: 1.75rem; height: 1.75rem; }
+.ar-cv-badges { display: flex; flex-wrap: wrap; gap: .6rem; }
+a.ar-cv-badge { color: inherit; text-decoration: none; }
+a.ar-cv-badge:hover { border-color: var(--ar-red); }
+.ar-cv-badge svg, .ar-cv-badge img { flex: none; width: 1.75rem; height: 1.75rem; }
+.ar-cv-badge img { border-radius: 50%; }
 .ar-cv-badge strong { display: block; font-size: .9375rem; line-height: 1.2; }
 .ar-cv-badge__rate { display: flex; align-items: center; gap: .3rem; font-size: .875rem; }
 .ar-cv-badge__rate .ar-stars { font-size: .875rem; }

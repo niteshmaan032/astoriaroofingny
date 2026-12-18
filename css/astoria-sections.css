@@ -206,11 +206,14 @@
 /* 10. Reviews --------------------------------------------------------------------------- */
 .ar-reviews__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); align-items: center; gap: 1.5rem 4rem; }
 .ar-reviews__card { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .75rem 1.25rem; padding: 1.5rem; border-radius: var(--ar-radius); background: var(--ar-black); color: #fff; }
-.ar-reviews__score { display: flex; flex-direction: column; gap: .25rem; grid-row: span 2; }
+.ar-reviews__score { display: flex; flex-direction: column; gap: .25rem; grid-row: span 3; }
 .ar-reviews__score strong { font-size: 3.75rem; font-weight: 800; line-height: 1; letter-spacing: -.04em; }
 .ar-stars--lg { font-size: 1.35rem; }
 .ar-reviews__src { display: flex; align-items: center; gap: .55rem; font-size: 1.0625rem; font-weight: 700; }
 .ar-reviews__src svg { width: 1.9rem; height: 1.9rem; padding: .28rem; border-radius: 50%; background: #fff; }
+.ar-reviews__src img { flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; }
+.ar-reviews__src a { color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.ar-reviews__src a:hover { color: var(--ar-red); }
 .ar-reviews__card .ar-btn { justify-self: start; }
 .ar-ti { margin-top: 1.25rem; }
 @media (max-width: 63.99rem) { .ar-reviews__top { grid-template-columns: 1fr; } }
